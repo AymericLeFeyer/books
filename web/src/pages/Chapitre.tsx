@@ -1,5 +1,5 @@
 // Un chapitre : il raconte (voix d'abord), le Bibliothécaire discute s'il le veut, puis la fiche (TL;DR + points clés).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, ChevronLeft, ChevronRight, Loader2, MessageCircle, Pencil, Send, Sparkles, Trash2, Volume2, VolumeX, X } from 'lucide-react';
 import { Empty, Notice, PageHeader, Panel, cx } from 'vibe-design';
@@ -27,15 +27,7 @@ function ChapterPage({ c }: { c: ChapterDetail }) {
   const [aloud, setAloud] = useState(() => pref('voix-haute', true));
   const [pending, setPending] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
-  const end = useRef<HTMLDivElement>(null);
   const count = c.logs.reduce((n, l) => n + l.messages.length, 0);
-  // descendre sur les nouveaux messages, pas à l'ouverture (le micro doit rester en vue)
-  const seen = useRef(count);
-  useEffect(() => {
-    if (count === seen.current && !pending) return;
-    seen.current = count;
-    end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [count, pending]);
   useEffect(() => () => stopSpeaking(), []);
 
   const send = (text: string, mode: 'voix' | 'texte') => {
@@ -88,15 +80,15 @@ function ChapterPage({ c }: { c: ChapterDetail }) {
           )}>
             {!count && !pending ? <p className="text-sm text-muted">Rien encore. Ouvre le livre, appuie sur le micro et raconte : ce que tu as appris, ce qui t’a surpris, un exemple.</p> : (
               <div className="flex flex-col gap-4">
-                {c.logs.map((l) => (
+                {/* le plus récent en haut, juste sous le micro : pas besoin de descendre pour lire la réponse et répondre */}
+                {thinking && <div className="inline-flex items-center gap-2 text-sm text-muted"><Loader2 size={14} className="animate-spin" /> Le Bibliothécaire réfléchit…</div>}
+                {pending && <div className="self-end max-w-[85%] rounded-lg border border-hud/30 bg-hud/5 px-3 py-2 text-sm opacity-60">{pending}</div>}
+                {[...c.logs].reverse().map((l) => (
                   <div key={l.id} className="flex flex-col gap-2">
                     <div className="label">{frDateTime(l.startedAt)}</div>
-                    {l.messages.map((m) => <Bubble key={m.id} m={m} chapterId={c.id} />)}
+                    {[...l.messages].reverse().map((m) => <Bubble key={m.id} m={m} chapterId={c.id} />)}
                   </div>
                 ))}
-                {pending && <div className="self-end max-w-[85%] rounded-lg border border-hud/30 bg-hud/5 px-3 py-2 text-sm opacity-60">{pending}</div>}
-                {thinking && <div className="inline-flex items-center gap-2 text-sm text-muted"><Loader2 size={14} className="animate-spin" /> Le Bibliothécaire réfléchit…</div>}
-                <div ref={end} />
               </div>
             )}
           </Panel>
