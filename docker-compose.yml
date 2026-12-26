@@ -1,0 +1,40 @@
+# Stack Dockhand : un seul service, un volume pour la base SQLite (livres, chapitres, conversations, index de recherche).
+# Pas d'authentification dans l'appli : l'accès passe par Pangolin (books.lefeyer.fr) ou le réseau local ;
+# /api/agent/* (relances du Bibliothécaire) est protégé par AGENT_TOKEN.
+# L'image est construite par la CI (.github/workflows/release.yml) et publiée sur GHCR.
+
+services:
+  books:
+    image: ghcr.io/aymericlefeyer/books:${TAG:-latest}
+    container_name: books
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      PUBLIC_URL: ${PUBLIC_URL:-https://books.lefeyer.fr}
+      # Le Mac : Whisper (dictée), Piper (voix de l'IA), Ollama (embeddings bge-m3)
+      WHISPER_URL: ${WHISPER_URL:-http://192.168.68.97:8000}
+      PIPER_URL: ${PIPER_URL:-http://192.168.68.97:8010}
+      PIPER_VOICE: ${PIPER_VOICE:-fr_FR-siwis-medium}
+      OLLAMA_URL: ${OLLAMA_URL:-http://192.168.68.97:11434}
+      # Le Bibliothécaire du QG (Claude) : QG_TOKEN = AGENT_TOKEN du QG. Sans lui, Ollama « maison » répond.
+      QG_URL: ${QG_URL:-http://192.168.68.87:3280}
+      QG_TOKEN: ${QG_TOKEN:-}
+      # La clé que le QG présente pour /api/agent/relance (BOOKS_TOKEN dans le .env du QG)
+      AGENT_TOKEN: ${AGENT_TOKEN:-}
+      # Facultatif : clé Google Books (sinon quota anonyme souvent épuisé, Open Library prend le relais)
+      GOOGLE_BOOKS_KEY: ${GOOGLE_BOOKS_KEY:-}
+    volumes:
+      - books-data:/app/data
+    ports:
+      - '${WEB_PORT:-3330}:3000'
+
+volumes:
+  books-data:
+    name: books-data
+
+# Sous-réseau fixe : sans lui, Docker prend 192.168.0.0/20 (la box) et coupe Pangolin (22/12/2026).
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.20.34.0/24
