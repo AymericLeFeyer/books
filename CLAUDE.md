@@ -18,7 +18,7 @@ Décisions : mémoire globale `books-cadrage.md` (voix d'abord, Claude via le Bi
 - Si l'IA échoue pendant une discussion, le message d'Aymeric est gardé (`replyError`).
 
 ## Voix (`server/voice.ts`)
-Whisper `:8000/v1/audio/transcriptions` (indice : titre du livre + points du chapitre), Piper `:8010/synthesize`. Tout sur le Mac (192.168.68.97), joint en direct depuis le homelab. Côté page : `useVoiceRecorder` (copie du QG), morceaux coupés aux pauses et transcrits pendant qu'il parle.
+Whisper `:8000/v1/audio/transcriptions` (indice : titre du livre + points du chapitre), Piper `:8010/synthesize`. Tout sur le Mac (192.168.68.79), joint en direct depuis le homelab. Côté page : `useVoiceRecorder` (copie du QG), morceaux coupés aux pauses et transcrits pendant qu'il parle.
 
 ## Bibliothécaire → Books
 `GET /api/agent/relance?days=3` (Bearer `AGENT_TOKEN` = BOOKS_TOKEN du QG) : livres en cours, `idle`, `sleeping`. La routine du QG (`moteur/lecture.ts`, 20 h 30) relance sur Telegram (Loisirs). Pangolin doit laisser passer `/api/agent/*` sans connexion.

@@ -16,12 +16,12 @@ export const PUBLIC_URL = url(process.env.PUBLIC_URL, 'https://books.lefeyer.fr'
 /** Google Books (facultatif) : une clé d'API gratuite évite le quota anonyme partagé. */
 export const GOOGLE_BOOKS_KEY = process.env.GOOGLE_BOOKS_KEY || '';
 
-/** Le Mac (192.168.68.97) : Whisper (dictée), Piper (voix de l'IA), Ollama (embeddings, et IA de secours). */
-export const WHISPER_URL = url(process.env.WHISPER_URL, 'http://192.168.68.97:8000');
+/** Le Mac (192.168.68.79) : Whisper (dictée), Piper (voix de l'IA), Ollama (embeddings, et IA de secours). */
+export const WHISPER_URL = url(process.env.WHISPER_URL, 'http://192.168.68.79:8000');
 export const WHISPER_MODEL = process.env.WHISPER_MODEL || 'whisper.cpp large-v3-turbo';
-export const PIPER_URL = url(process.env.PIPER_URL, 'http://192.168.68.97:8010');
+export const PIPER_URL = url(process.env.PIPER_URL, 'http://192.168.68.79:8010');
 export const PIPER_VOICE = process.env.PIPER_VOICE || 'fr_FR-siwis-medium';
-export const OLLAMA_URL = url(process.env.OLLAMA_URL, 'http://192.168.68.97:11434');
+export const OLLAMA_URL = url(process.env.OLLAMA_URL, 'http://192.168.68.79:11434');
 export const EMBED_MODEL = process.env.EMBED_MODEL || 'bge-m3';
 /** Le modèle « maison » (réglé par le mode IA de Mac admin) : seulement si le QG n'est pas branché. */
 export const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'maison';

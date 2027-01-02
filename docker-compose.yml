@@ -12,10 +12,10 @@ services:
       TZ: ${TZ:-Europe/Paris}
       PUBLIC_URL: ${PUBLIC_URL:-https://books.lefeyer.fr}
       # Le Mac : Whisper (dictée), Piper (voix de l'IA), Ollama (embeddings bge-m3)
-      WHISPER_URL: ${WHISPER_URL:-http://192.168.68.97:8000}
-      PIPER_URL: ${PIPER_URL:-http://192.168.68.97:8010}
+      WHISPER_URL: ${WHISPER_URL:-http://192.168.68.79:8000}
+      PIPER_URL: ${PIPER_URL:-http://192.168.68.79:8010}
       PIPER_VOICE: ${PIPER_VOICE:-fr_FR-siwis-medium}
-      OLLAMA_URL: ${OLLAMA_URL:-http://192.168.68.97:11434}
+      OLLAMA_URL: ${OLLAMA_URL:-http://192.168.68.79:11434}
       # Le Bibliothécaire du QG (Claude) : QG_TOKEN = AGENT_TOKEN du QG. Sans lui, Ollama « maison » répond.
       QG_URL: ${QG_URL:-http://192.168.68.87:3280}
       QG_TOKEN: ${QG_TOKEN:-}
